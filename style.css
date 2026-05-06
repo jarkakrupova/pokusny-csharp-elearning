@@ -1,0 +1,686 @@
+/* ============================================================
+   C# — základy programování
+   Sdílený stylesheet pro celý kurz
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Barevné proměnné ─────────────────────────────────────── */
+:root {
+  --bg:        #ffffff;
+  --bg2:       #f5f4f0;
+  --bg3:       #eeede8;
+  --text:      #1a1a18;
+  --text2:     #5f5e5a;
+  --text3:     #888780;
+  --border:    rgba(0,0,0,0.12);
+  --border2:   rgba(0,0,0,0.22);
+  --radius:    8px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  /* Syntax highlighting */
+  --kw:   #7F77DD;
+  --type: #1D9E75;
+  --str:  #BA7517;
+  --cmt:  var(--text3);
+
+  /* Pill barvy — light */
+  --pill-purple-bg: #EEEDFE;
+  --pill-purple-fg: #3C3489;
+  --pill-teal-bg:   #E1F5EE;
+  --pill-teal-fg:   #085041;
+  --pill-amber-bg:  #FAEEDA;
+  --pill-amber-fg:  #633806;
+  --pill-green-bg:  #E3F7EC;
+  --pill-green-fg:  #0A5C2F;
+
+  /* Toggle tlačítko */
+  --toggle-bg:     var(--bg3);
+  --toggle-border: var(--border2);
+  --toggle-text:   var(--text2);
+}
+
+/* Tmavý režim — manuálně přepnutý */
+[data-theme="dark"] {
+  --bg:      #1c1c1a;
+  --bg2:     #242422;
+  --bg3:     #2e2e2b;
+  --text:    #e8e6df;
+  --text2:   #a8a69f;
+  --text3:   #6a6865;
+  --border:  rgba(255,255,255,0.10);
+  --border2: rgba(255,255,255,0.18);
+
+  --pill-purple-bg: #26215C;
+  --pill-purple-fg: #CECBF6;
+  --pill-teal-bg:   #04342C;
+  --pill-teal-fg:   #9FE1CB;
+  --pill-amber-bg:  #412402;
+  --pill-amber-fg:  #FAC775;
+  --pill-green-bg:  #0A3320;
+  --pill-green-fg:  #7DDBA8;
+}
+
+/* Světlý režim — manuálně přepnutý */
+[data-theme="light"] {
+  --bg:      #ffffff;
+  --bg2:     #f5f4f0;
+  --bg3:     #eeede8;
+  --text:    #1a1a18;
+  --text2:   #5f5e5a;
+  --text3:   #888780;
+  --border:  rgba(0,0,0,0.12);
+  --border2: rgba(0,0,0,0.22);
+
+  --pill-purple-bg: #EEEDFE;
+  --pill-purple-fg: #3C3489;
+  --pill-teal-bg:   #E1F5EE;
+  --pill-teal-fg:   #085041;
+  --pill-amber-bg:  #FAEEDA;
+  --pill-amber-fg:  #633806;
+  --pill-green-bg:  #E3F7EC;
+  --pill-green-fg:  #0A5C2F;
+}
+
+/* Pokud uživatel nezvolil manuálně, respektuj OS */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg:      #1c1c1a;
+    --bg2:     #242422;
+    --bg3:     #2e2e2b;
+    --text:    #e8e6df;
+    --text2:   #a8a69f;
+    --text3:   #6a6865;
+    --border:  rgba(255,255,255,0.10);
+    --border2: rgba(255,255,255,0.18);
+
+    --pill-purple-bg: #26215C;
+    --pill-purple-fg: #CECBF6;
+    --pill-teal-bg:   #04342C;
+    --pill-teal-fg:   #9FE1CB;
+    --pill-amber-bg:  #412402;
+    --pill-amber-fg:  #FAC775;
+    --pill-green-bg:  #0A3320;
+    --pill-green-fg:  #7DDBA8;
+  }
+}
+
+/* ── Základní layout ──────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+header {
+  margin-bottom: 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-text h1 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text2);
+}
+
+/* ── Dark/Light toggle ────────────────────────────────────── */
+.theme-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1.5px solid var(--toggle-border);
+  background: var(--toggle-bg);
+  color: var(--toggle-text);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text3);
+}
+
+.theme-toggle .icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* ── Záložky (tabs) ───────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg);
+  color: var(--text2);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.active {
+  border-color: var(--text3);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── Kódové bloky ─────────────────────────────────────────── */
+.code-block {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+/* Syntax highlighting */
+.kw   { color: var(--kw); }
+.type { color: var(--type); }
+.str  { color: var(--str); }
+.cmt  { color: var(--cmt); font-style: italic; }
+.hl   { background: rgba(127,119,221,0.15); border-radius: 3px; padding: 0 2px; }
+
+/* ── Poznámka (note) ──────────────────────────────────────── */
+.note {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.65;
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--border2);
+  border-radius: 0 6px 6px 0;
+  background: var(--bg3);
+}
+
+.note code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* ── Pilly (tagy) ─────────────────────────────────────────── */
+.pill-row {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pill-purple { background: var(--pill-purple-bg); color: var(--pill-purple-fg); }
+.pill-teal   { background: var(--pill-teal-bg);   color: var(--pill-teal-fg); }
+.pill-amber  { background: var(--pill-amber-bg);  color: var(--pill-amber-fg); }
+.pill-green  { background: var(--pill-green-bg);  color: var(--pill-green-fg); }
+
+/* ── Section title ────────────────────────────────────────── */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 18px 0 6px;
+}
+
+/* ── Arrow row (pro postupné zkracování) ──────────────────── */
+.arrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text2);
+  margin: 6px 0;
+  flex-wrap: wrap;
+}
+
+.arrow-box {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.arrow-sym {
+  font-size: 18px;
+  color: var(--text3);
+}
+
+/* ── Cvičení ──────────────────────────────────────────────── */
+.exercise {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.exercise-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.exercise-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Vstupní pole ve cvičeních */
+.fill-input {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg);
+  border: 1.5px solid var(--border2);
+  border-radius: 5px;
+  padding: 1px 8px;
+  color: var(--text);
+  min-width: 80px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.fill-input:focus {
+  border-color: var(--kw);
+}
+
+.fill-input.correct {
+  border-color: var(--type);
+  background: var(--pill-teal-bg);
+  color: var(--pill-teal-fg);
+}
+
+.fill-input.wrong {
+  border-color: #cc4b4b;
+  background: #fef0f0;
+  color: #8b0000;
+}
+
+[data-theme="dark"] .fill-input.wrong {
+  background: #2d1010;
+  color: #ffaaaa;
+}
+
+/* Select ve cvičeních */
+.fill-select {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg);
+  border: 1.5px solid var(--border2);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.fill-select:focus {
+  border-color: var(--kw);
+}
+
+.fill-select.correct {
+  border-color: var(--type);
+  background: var(--pill-teal-bg);
+  color: var(--pill-teal-fg);
+}
+
+.fill-select.wrong {
+  border-color: #cc4b4b;
+}
+
+/* Tlačítka ve cvičeních */
+.btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg);
+  color: var(--text2);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover {
+  color: var(--text);
+  border-color: var(--text3);
+}
+
+.btn-primary {
+  background: var(--kw);
+  border-color: var(--kw);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+  color: #fff;
+}
+
+/* Feedback zpráva */
+.feedback {
+  font-size: 13px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: none;
+}
+
+.feedback.ok {
+  display: block;
+  background: var(--pill-teal-bg);
+  color: var(--pill-teal-fg);
+  border: 1px solid var(--type);
+}
+
+.feedback.err {
+  display: block;
+  background: #fef0f0;
+  color: #8b0000;
+  border: 1px solid #cc4b4b;
+}
+
+[data-theme="dark"] .feedback.err {
+  background: #2d1010;
+  color: #ffaaaa;
+  border-color: #773333;
+}
+
+/* Řešení (skryté) */
+.solution {
+  display: none;
+  margin-top: 12px;
+}
+
+.solution.visible {
+  display: block;
+}
+
+.solution-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+
+/* Progress bar */
+.progress-wrap {
+  margin-bottom: 24px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--type);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Rozcestník (index) ───────────────────────────────────── */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+  cursor: pointer;
+}
+
+.topic-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+}
+
+.topic-card.locked {
+  opacity: 0.45;
+  cursor: default;
+  pointer-events: none;
+}
+
+.topic-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topic-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text3);
+  text-transform: uppercase;
+}
+
+.topic-status {
+  font-size: 12px;
+}
+
+.topic-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.topic-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.topic-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.topic-link {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg);
+  color: var(--text2);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.topic-link:hover {
+  color: var(--text);
+  border-color: var(--text3);
+}
+
+.section-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 28px 0 10px;
+}
+
+.section-heading:first-child {
+  margin-top: 0;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+  margin-top: 32px;
+  font-size: 12px;
+  color: var(--text3);
+  text-align: center;
+}
+
+/* ── Zpět odkaz ───────────────────────────────────────────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  margin-bottom: 24px;
+  transition: color 0.15s;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+/* ── Utility ──────────────────────────────────────────────── */
+.mt-4  { margin-top: 4px; }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-8  { margin-bottom: 8px; }
+
+/* ── Responzivita ─────────────────────────────────────────── */
+
+/* Velký displej (21" a více) — větší padding, širší obsah */
+@media (min-width: 1400px) {
+  body { padding: 48px 48px 80px; }
+  .wrapper { max-width: 1100px; }
+  .card { padding: 32px; }
+  .exercise { padding: 26px 32px; }
+  .topic-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .code-block { font-size: 14px; }
+}
+
+/* Střední displej (1024–1400px) */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  body { padding: 40px 40px 70px; }
+  .wrapper { max-width: 960px; }
+}
+
+/* Tablet na šířku (768–1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body { padding: 32px 32px 60px; }
+  .wrapper { max-width: 100%; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablet na výšku / velký telefon (481–767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  body { padding: 28px 20px 52px; }
+  .topic-grid { grid-template-columns: 1fr; }
+}
+
+/* Malý telefon */
+@media (max-width: 480px) {
+  body { padding: 24px 14px 48px; }
+  .card { padding: 16px; }
+  .exercise { padding: 14px 16px; }
+  header { flex-direction: column; gap: 12px; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .code-block { font-size: 12px; }
+}

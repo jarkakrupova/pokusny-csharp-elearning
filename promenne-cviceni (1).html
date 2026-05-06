@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proměnné a datové typy — cvičení</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Cvičení layout ───────────────────────────────────── */
+    .ex-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ex-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      letter-spacing: 0.06em;
+    }
+
+    .ex-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .ex-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-easy   { background: var(--pill-teal-bg);   color: var(--pill-teal-fg); }
+    .badge-medium { background: var(--pill-amber-bg);  color: var(--pill-amber-fg); }
+    .badge-hard   { background: var(--pill-purple-bg); color: var(--pill-purple-fg); }
+
+    .task-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .task-desc code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ── Kódový blok s mezerami ───────────────────────────── */
+    .code-wrap {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 2;
+      white-space: pre;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    /* ── Vstupní pole ─────────────────────────────────────── */
+    .blank {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--bg);
+      border: 1.5px solid var(--border2);
+      border-radius: 5px;
+      padding: 0 7px;
+      height: 24px;
+      color: var(--text);
+      outline: none;
+      vertical-align: middle;
+      transition: border-color 0.15s;
+      min-width: 60px;
+    }
+
+    .blank:focus { border-color: var(--kw); }
+
+    .blank.correct {
+      border-color: var(--type);
+      background: var(--pill-teal-bg);
+      color: var(--pill-teal-fg);
+    }
+
+    .blank.wrong {
+      border-color: #cc4b4b;
+      background: #fef0f0;
+      color: #8b0000;
+      animation: shake 0.3s ease;
+    }
+
+    [data-theme="dark"] .blank.wrong {
+      background: #2d1010;
+      color: #ffaaaa;
+    }
+
+    /* ── Select (výběr) ───────────────────────────────────── */
+    .sel {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--bg);
+      border: 1.5px solid var(--border2);
+      border-radius: 5px;
+      padding: 0 24px 0 7px;
+      height: 24px;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+      vertical-align: middle;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 7px center;
+      transition: border-color 0.15s;
+    }
+
+    .sel:focus { border-color: var(--kw); }
+
+    .sel.correct {
+      border-color: var(--type);
+      background-color: var(--pill-teal-bg);
+      color: var(--pill-teal-fg);
+    }
+
+    .sel.wrong {
+      border-color: #cc4b4b;
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-4px); }
+      75%        { transform: translateX(4px); }
+    }
+
+    /* ── Tlačítka ─────────────────────────────────────────── */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-check {
+      background: var(--kw);
+      border-color: var(--kw);
+      color: #fff;
+    }
+
+    .btn-check:hover { opacity: 0.88; color: #fff; }
+
+    .btn-solution {
+      color: var(--pill-purple-fg);
+      border-color: var(--pill-purple-bg);
+      display: none;
+    }
+
+    .btn-solution:hover { background: var(--pill-purple-bg); }
+
+    /* ── Řešení ───────────────────────────────────────────── */
+    .solution-block {
+      display: none;
+      margin-top: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.9;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .solution-block.show { display: block; }
+
+    .solution-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text3);
+      margin-bottom: 8px;
+      white-space: normal;
+    }
+
+    /* ── Souhrn na konci ──────────────────────────────────── */
+    .summary {
+      display: none;
+      margin-top: 32px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .summary.show { display: block; }
+
+    .summary-score {
+      font-family: var(--font-mono);
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--type);
+    }
+
+    .summary-label {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 6px;
+    }
+
+    .summary-msg {
+      font-size: 15px;
+      color: var(--text);
+      margin-top: 16px;
+    }
+
+    /* ── Kompilátor tlačítko ──────────────────────────────── */
+    .btn-run {
+      color: var(--pill-teal-fg);
+      border-color: var(--pill-teal-bg);
+    }
+    .btn-run:hover { background: var(--pill-teal-bg); }
+
+    /* ── Kompilátor modal ─────────────────────────────────── */
+    .compiler-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .compiler-overlay.open { display: flex; }
+
+    .compiler-modal {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .compiler-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .compiler-modal-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+    }
+
+    .compiler-modal-note {
+      font-size: 11px;
+      color: var(--text3);
+      margin-left: 10px;
+    }
+
+    .compiler-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text3);
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      line-height: 1;
+      transition: color 0.15s;
+    }
+
+    .compiler-close:hover { color: var(--text); }
+
+    .compiler-modal iframe {
+      width: 100%;
+      flex: 1;
+      border: none;
+      min-height: 480px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-text">
+      <a class="back-link" href="promenne.html">← Zpět na teorii</a>
+      <h1>Cvičení: proměnné a typy</h1>
+      <p class="subtitle">Doplň chybějící části kódu · textové pole = piš volně · seznam = vyber možnost</p>
+    </div>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+      <span class="icon" id="themeIcon">☀️</span>
+      <span id="themeLabel">Světlý</span>
+    </button>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-label" id="progress-label">0 / 6 správně</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 1 — deklarace proměnných, výběr správného typu
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex1">
+    <div class="ex-header">
+      <span class="ex-num">01</span>
+      <span class="ex-title">Správný typ pro správnou hodnotu</span>
+      <span class="ex-badge badge-easy">easy</span>
+    </div>
+    <div class="task-desc">
+      Zvol správný datový typ pro každou proměnnou. Každý typ použij právě jednou.
+    </div>
+    <div class="code-wrap"><select class="sel" id="e1_1"><option value="">— typ —</option><option>int</option><option>double</option><option>bool</option><option>string</option><option>char</option></select> jméno      = <span class="str">"Martin"</span>;
+<select class="sel" id="e1_2"><option value="">— typ —</option><option>int</option><option>double</option><option>bool</option><option>string</option><option>char</option></select> věk        = 19;
+<select class="sel" id="e1_3"><option value="">— typ —</option><option>int</option><option>double</option><option>bool</option><option>string</option><option>char</option></select> výška      = 1.82;
+<select class="sel" id="e1_4"><option value="">— typ —</option><option>int</option><option>double</option><option>bool</option><option>string</option><option>char</option></select> jeStudent  = <span class="kw">true</span>;
+<select class="sel" id="e1_5"><option value="">— typ —</option><option>int</option><option>double</option><option>bool</option><option>string</option><option>char</option></select> pohlaví    = <span class="str">'M'</span>;</div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx1()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx1()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex1" onclick="toggleSolution('sol-ex1')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex1')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex1"></div>
+    <div class="solution-block" id="sol-ex1">
+      <div class="solution-label">Řešení</div><span class="type">string</span> jméno     = <span class="str">"Martin"</span>;
+<span class="type">int</span>    věk       = 19;
+<span class="type">double</span> výška     = 1.82;
+<span class="type">bool</span>   jeStudent = <span class="kw">true</span>;
+<span class="type">char</span>   pohlaví   = <span class="str">'M'</span>;</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 2 — zápis deklarace, volný text
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex2">
+    <div class="ex-header">
+      <span class="ex-num">02</span>
+      <span class="ex-title">Deklarace a přiřazení</span>
+      <span class="ex-badge badge-easy">easy</span>
+    </div>
+    <div class="task-desc">
+      Deklaruj proměnnou <code>teplota</code> typu <code>double</code> s hodnotou <code>-3.5</code>,
+      pak ji přepiš na <code>0.0</code>. Doplň chybějící části.
+    </div>
+    <div class="code-wrap"><span class="cmt">// Deklarace s počáteční hodnotou</span>
+<input class="blank" id="e2_1" placeholder="?" style="width:60px"> <input class="blank" id="e2_2" placeholder="?" style="width:90px"> = -3.5;
+
+<span class="cmt">// Přepsání hodnoty (typ se nepíše znovu!)</span>
+<input class="blank" id="e2_3" placeholder="?" style="width:90px"> = <input class="blank" id="e2_4" placeholder="?" style="width:50px">;</div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx2()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx2()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex2" onclick="toggleSolution('sol-ex2')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex2')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex2"></div>
+    <div class="solution-block" id="sol-ex2">
+      <div class="solution-label">Řešení</div><span class="type">double</span> teplota = -3.5;
+teplota = 0.0;</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 3 — celočíselné dělení, modulo
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex3">
+    <div class="ex-header">
+      <span class="ex-num">03</span>
+      <span class="ex-title">Co vypíše program?</span>
+      <span class="ex-badge badge-medium">medium</span>
+    </div>
+    <div class="task-desc">
+      Doplň výsledky výrazů. Pozor na celočíselné dělení a operátor modulo!
+    </div>
+    <div class="code-wrap"><span class="type">int</span> a = 10 / 3;
+Console.WriteLine(a);   <span class="cmt">// → <input class="blank" id="e3_1" placeholder="?" style="width:40px"></span>
+
+<span class="type">int</span> b = 10 % 3;
+Console.WriteLine(b);   <span class="cmt">// → <input class="blank" id="e3_2" placeholder="?" style="width:40px"></span>
+
+<span class="type">double</span> c = 10.0 / 3;
+Console.WriteLine(c);   <span class="cmt">// → <input class="blank" id="e3_3" placeholder="?" style="width:120px"></span>
+
+<span class="type">int</span> d = (<span class="type">int</span>) 9.99;
+Console.WriteLine(d);   <span class="cmt">// → <input class="blank" id="e3_4" placeholder="?" style="width:40px"></span></div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx3()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx3()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex3" onclick="toggleSolution('sol-ex3')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex3')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex3"></div>
+    <div class="solution-block" id="sol-ex3">
+      <div class="solution-label">Řešení a vysvětlení</div><span class="type">int</span> a = 10 / 3;       <span class="cmt">// → 3   (desetiny se zahodí)</span>
+<span class="type">int</span> b = 10 % 3;       <span class="cmt">// → 1   (zbytek po dělení: 10 = 3×3 + 1)</span>
+<span class="type">double</span> c = 10.0 / 3;  <span class="cmt">// → 3.3333333333333335</span>
+<span class="type">int</span> d = (<span class="type">int</span>) 9.99;   <span class="cmt">// → 9   (cast ZAHODÍ, nezaokrouhlí!)</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 4 — char a přetypování
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex4">
+    <div class="ex-header">
+      <span class="ex-num">04</span>
+      <span class="ex-title">char a jeho číselná hodnota</span>
+      <span class="ex-badge badge-medium">medium</span>
+    </div>
+    <div class="task-desc">
+      Typ <code>char</code> interně ukládá číslo — kód znaku v Unicode.
+      Doplň správné přetypování a odhadni výsledky.
+    </div>
+    <div class="code-wrap"><span class="type">char</span> c = <span class="str">'A'</span>;
+
+<span class="cmt">// Zobraz číselný kód znaku 'A'</span>
+Console.WriteLine((<select class="sel" id="e4_1"><option value="">— typ —</option><option>int</option><option>char</option><option>string</option><option>double</option></select>) c);   <span class="cmt">// → <input class="blank" id="e4_2" placeholder="?" style="width:40px"></span>
+
+<span class="cmt">// Z čísla 66 získej znak</span>
+Console.WriteLine((<select class="sel" id="e4_3"><option value="">— typ —</option><option>int</option><option>char</option><option>string</option><option>double</option></select>) 66);  <span class="cmt">// → <input class="blank" id="e4_4" placeholder="?" style="width:40px"></span></div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx4()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx4()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex4" onclick="toggleSolution('sol-ex4')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex4')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex4"></div>
+    <div class="solution-block" id="sol-ex4">
+      <div class="solution-label">Řešení</div><span class="type">char</span> c = <span class="str">'A'</span>;
+Console.WriteLine((<span class="type">int</span>) c);    <span class="cmt">// → 65  ('A' má kód 65)</span>
+Console.WriteLine((<span class="type">char</span>) 66);  <span class="cmt">// → B   (66 je kód znaku 'B')</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 5 — var a konstanty
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex5">
+    <div class="ex-header">
+      <span class="ex-num">05</span>
+      <span class="ex-title">var a const</span>
+      <span class="ex-badge badge-medium">medium</span>
+    </div>
+    <div class="task-desc">
+      Doplň klíčová slova <code>var</code> nebo <code>const</code> — a oprav chybu, která v kódu schválně je.
+    </div>
+    <div class="code-wrap"><span class="cmt">// var — kompilátor odvodí typ sám</span>
+<input class="blank" id="e5_1" placeholder="?" style="width:40px"> počet = 5;          <span class="cmt">// kompilátor vidí: int</span>
+<input class="blank" id="e5_2" placeholder="?" style="width:40px"> pozdrav = <span class="str">"Ahoj"</span>;  <span class="cmt">// kompilátor vidí: string</span>
+
+<span class="cmt">// const — hodnota se nesmí změnit</span>
+<input class="blank" id="e5_3" placeholder="?" style="width:50px"> <span class="type">double</span> Pi = 3.14159;
+
+<span class="cmt">// Následující řádek obsahuje chybu — co je špatně?</span>
+počet = <span class="str">"pět"</span>;   <span class="cmt">// ❌ chyba: <input class="blank" id="e5_4" placeholder="proč?" style="width:220px"></span></div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx5()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx5()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex5" onclick="toggleSolution('sol-ex5')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex5')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex5"></div>
+    <div class="solution-block" id="sol-ex5">
+      <div class="solution-label">Řešení</div><span class="kw">var</span> počet   = 5;
+<span class="kw">var</span> pozdrav = <span class="str">"Ahoj"</span>;
+<span class="kw">const</span> <span class="type">double</span> Pi = 3.14159;
+
+počet = <span class="str">"pět"</span>;
+<span class="cmt">// ❌ počet je int (odvodil kompilátor) — nelze přiřadit string</span></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       CVIČENÍ 6 — TryParse, konverze ze stringu
+  ══════════════════════════════════════════════════════ -->
+  <div class="exercise" id="ex6">
+    <div class="ex-header">
+      <span class="ex-num">06</span>
+      <span class="ex-title">Bezpečný převod vstupu na číslo</span>
+      <span class="ex-badge badge-hard">hard</span>
+    </div>
+    <div class="task-desc">
+      Program čte číslo od uživatele. Použij <code>TryParse</code> — bezpečnější variantu než <code>Parse</code>.
+      Doplň chybějící části.
+    </div>
+    <div class="code-wrap"><span class="type">string</span> vstup = Console.ReadLine();
+
+<span class="cmt">// TryParse vrátí true/false a výsledek uloží do 'číslo'</span>
+<select class="sel" id="e6_1"><option value="">— typ —</option><option>int</option><option>bool</option><option>string</option><option>double</option></select> ok = <span class="type">int</span>.<input class="blank" id="e6_2" placeholder="?" style="width:90px">(vstup, <span class="kw">out</span> <span class="type">int</span> číslo);
+
+<span class="kw">if</span> (<input class="blank" id="e6_3" placeholder="?" style="width:30px">)
+    Console.WriteLine(<span class="str">$"Zadal jsi: {číslo}"</span>);
+<span class="kw">else</span>
+    Console.WriteLine(<span class="str">"To není celé číslo."</span>);</div>
+    <div class="btn-row">
+      <button class="btn btn-check" onclick="checkEx6()">Zkontrolovat</button>
+      <button class="btn" onclick="resetEx6()">Reset</button>
+      <button class="btn btn-solution" id="sol-btn-ex6" onclick="toggleSolution('sol-ex6')">Zobrazit řešení</button>
+      <button class="btn btn-run" onclick="openCompiler('ex6')">▶ Vyzkoušet</button>
+    </div>
+    <div class="feedback" id="fb-ex6"></div>
+    <div class="solution-block" id="sol-ex6">
+      <div class="solution-label">Řešení</div><span class="type">string</span> vstup = Console.ReadLine();
+
+<span class="type">bool</span> ok = <span class="type">int</span>.<span style="color:var(--kw)">TryParse</span>(vstup, <span class="kw">out</span> <span class="type">int</span> číslo);
+
+<span class="kw">if</span> (ok)
+    Console.WriteLine(<span class="str">$"Zadal jsi: {číslo}"</span>);
+<span class="kw">else</span>
+    Console.WriteLine(<span class="str">"To není celé číslo."</span>);</div>
+  </div>
+
+  <!-- Souhrn -->
+  <div class="summary" id="summary">
+    <div class="summary-score" id="summary-score"></div>
+    <div class="summary-label">správných odpovědí z 6</div>
+    <div class="summary-msg" id="summary-msg"></div>
+  </div>
+
+  <footer>C# — základy programování · funguje offline</footer>
+
+</div><!-- .wrapper -->
+
+<!-- ── Kompilátor modal ──────────────────────────────────── -->
+<div class="compiler-overlay" id="compilerOverlay" onclick="closeCompilerOnBg(event)">
+  <div class="compiler-modal">
+    <div class="compiler-modal-header">
+      <div>
+        <span class="compiler-modal-title">▶ Online kompilátor — C#</span>
+        <span class="compiler-modal-note">vyžaduje připojení k internetu · onecompiler.com</span>
+      </div>
+      <button class="compiler-close" onclick="closeCompiler()">✕</button>
+    </div>
+    <iframe
+      id="compilerFrame"
+      src="https://onecompiler.com/embed/csharp?hideTitle=true&hideNew=true&theme=dark&listenToEvents=true"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<script>
+  // ── Stav ────────────────────────────────────────────────────
+  const TOTAL = 6;
+  let solved = new Set();
+
+  function markSolved(id) {
+    solved.add(id);
+    updateProgress();
+    if (solved.size === TOTAL) showSummary();
+  }
+
+  function updateProgress() {
+    document.getElementById('progress-label').textContent = `${solved.size} / ${TOTAL} správně`;
+    document.getElementById('progress-fill').style.width = `${(solved.size / TOTAL) * 100}%`;
+  }
+
+  function showSummary() {
+    const s = document.getElementById('summary');
+    const n = solved.size;
+    document.getElementById('summary-score').textContent = `${n} / ${TOTAL}`;
+    document.getElementById('summary-msg').textContent =
+      n === TOTAL ? '🎉 Perfektní! Všechna cvičení správně.' :
+      n >= 4      ? '👍 Dobrá práce! Zkus opravit zbývající.' :
+                    '💪 Nevzdávej to — projdi teorii a zkus znovu.';
+    s.classList.add('show');
+  }
+
+  function showSolBtn(id) {
+    document.getElementById('sol-btn-' + id).style.display = 'inline-block';
+  }
+
+  function toggleSolution(id) {
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  function setFeedback(id, ok, msg) {
+    const el = document.getElementById('fb-' + id);
+    el.textContent = msg;
+    el.className = 'feedback ' + (ok ? 'ok' : 'err');
+  }
+
+  function markField(el, ok) {
+    el.classList.remove('correct', 'wrong');
+    el.classList.add(ok ? 'correct' : 'wrong');
+  }
+
+  // ── Cvičení 1 ────────────────────────────────────────────────
+  const ex1answers = { e1_1: 'string', e1_2: 'int', e1_3: 'double', e1_4: 'bool', e1_5: 'char' };
+
+  function checkEx1() {
+    let allOk = true;
+    for (const [id, ans] of Object.entries(ex1answers)) {
+      const el = document.getElementById(id);
+      const ok = el.value.trim() === ans;
+      markField(el, ok);
+      if (!ok) allOk = false;
+    }
+    setFeedback('ex1', allOk, allOk ? '✓ Správně! Každý typ sedí přesně.' : '✗ Některé typy nesedí — zkontroluj zejména string vs. char (uvozovky vs. apostrof).');
+    if (allOk) markSolved('ex1');
+    else showSolBtn('ex1');
+  }
+
+  function resetEx1() {
+    Object.keys(ex1answers).forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct', 'wrong');
+    });
+    document.getElementById('fb-ex1').className = 'feedback';
+  }
+
+  // ── Cvičení 2 ────────────────────────────────────────────────
+  function checkEx2() {
+    const fields = [
+      { id: 'e2_1', ans: 'double' },
+      { id: 'e2_2', ans: 'teplota' },
+      { id: 'e2_3', ans: 'teplota' },
+      { id: 'e2_4', ans: ['0.0', '0'] },
+    ];
+    let allOk = true;
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const val = el.value.trim();
+      const ok = Array.isArray(f.ans) ? f.ans.includes(val) : val === f.ans;
+      markField(el, ok);
+      if (!ok) allOk = false;
+    });
+    setFeedback('ex2', allOk, allOk ? '✓ Správně! Při přepisování hodnoty typ nepíšeme znovu.' : '✗ Zkontroluj: typ jen při deklaraci, při přepisování jen jméno proměnné.');
+    if (allOk) markSolved('ex2');
+    else showSolBtn('ex2');
+  }
+
+  function resetEx2() {
+    ['e2_1','e2_2','e2_3','e2_4'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    });
+    document.getElementById('fb-ex2').className = 'feedback';
+  }
+
+  // ── Cvičení 3 ────────────────────────────────────────────────
+  function checkEx3() {
+    const fields = [
+      { id: 'e3_1', ans: ['3'] },
+      { id: 'e3_2', ans: ['1'] },
+      { id: 'e3_3', ans: ['3.3333333333333335', '3.33', '3.3333333333333'] },
+      { id: 'e3_4', ans: ['9'] },
+    ];
+    let allOk = true;
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const val = el.value.trim();
+      const ok = f.ans.some(a => val === a || val.startsWith('3.333'));
+      const realOk = f.id === 'e3_3'
+        ? (val.startsWith('3.33') || val === '3.3333333333333335')
+        : f.ans.includes(val);
+      markField(el, realOk);
+      if (!realOk) allOk = false;
+    });
+    setFeedback('ex3', allOk,
+      allOk ? '✓ Výborně! Celočíselné dělení a cast jsou klasické záludnosti.' :
+              '✗ Zkontroluj zejména: 10/3 zahodí desetiny, (int)9.99 nezaokrouhluje.');
+    if (allOk) markSolved('ex3');
+    else showSolBtn('ex3');
+  }
+
+  function resetEx3() {
+    ['e3_1','e3_2','e3_3','e3_4'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    });
+    document.getElementById('fb-ex3').className = 'feedback';
+  }
+
+  // ── Cvičení 4 ────────────────────────────────────────────────
+  function checkEx4() {
+    const results = [
+      { id: 'e4_1', ans: 'int',  type: 'sel' },
+      { id: 'e4_2', ans: '65',   type: 'blank' },
+      { id: 'e4_3', ans: 'char', type: 'sel' },
+      { id: 'e4_4', ans: 'B',    type: 'blank' },
+    ];
+    let allOk = true;
+    results.forEach(f => {
+      const el = document.getElementById(f.id);
+      const val = el.value.trim();
+      const ok = val === f.ans;
+      markField(el, ok);
+      if (!ok) allOk = false;
+    });
+    setFeedback('ex4', allOk,
+      allOk ? '✓ Správně! \'A\' = 65, \'B\' = 66 — ASCII/Unicode kódy.' :
+              '✗ Připomeň si: (int)char dá číslo, (char)číslo dá znak. \'A\' má kód 65.');
+    if (allOk) markSolved('ex4');
+    else showSolBtn('ex4');
+  }
+
+  function resetEx4() {
+    ['e4_1','e4_2','e4_3','e4_4'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    });
+    document.getElementById('fb-ex4').className = 'feedback';
+  }
+
+  // ── Cvičení 5 ────────────────────────────────────────────────
+  function checkEx5() {
+    const f1 = document.getElementById('e5_1');
+    const f2 = document.getElementById('e5_2');
+    const f3 = document.getElementById('e5_3');
+    const f4 = document.getElementById('e5_4');
+
+    const ok1 = f1.value.trim() === 'var';
+    const ok2 = f2.value.trim() === 'var';
+    const ok3 = f3.value.trim() === 'const';
+    const v4  = f4.value.trim().toLowerCase();
+    const ok4 = v4.includes('int') || v4.includes('typ') || v4.includes('string') || v4.includes('nelze');
+
+    markField(f1, ok1);
+    markField(f2, ok2);
+    markField(f3, ok3);
+    markField(f4, ok4);
+
+    const allOk = ok1 && ok2 && ok3 && ok4;
+    setFeedback('ex5', allOk,
+      allOk ? '✓ Výborně! var je silně typovaný — kompilátor odvodí int, nelze pak přiřadit string.' :
+              '✗ Zkontroluj: var pro proměnné, const pro konstanty. Poslední chyba: počet je int, string tam nepatří.');
+    if (allOk) markSolved('ex5');
+    else showSolBtn('ex5');
+  }
+
+  function resetEx5() {
+    ['e5_1','e5_2','e5_3','e5_4'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    });
+    document.getElementById('fb-ex5').className = 'feedback';
+  }
+
+  // ── Cvičení 6 ────────────────────────────────────────────────
+  function checkEx6() {
+    const f1 = document.getElementById('e6_1');
+    const f2 = document.getElementById('e6_2');
+    const f3 = document.getElementById('e6_3');
+
+    const ok1 = f1.value.trim() === 'bool';
+    const ok2 = f2.value.trim() === 'TryParse';
+    const ok3 = f3.value.trim() === 'ok';
+
+    markField(f1, ok1);
+    markField(f2, ok2);
+    markField(f3, ok3);
+
+    const allOk = ok1 && ok2 && ok3;
+    setFeedback('ex6', allOk,
+      allOk ? '✓ Správně! TryParse vrací bool a výsledek uloží přes out parametr.' :
+              '✗ TryParse vrací bool (ok), metoda se jmenuje TryParse, v podmínce testujeme proměnnou ok.');
+    if (allOk) markSolved('ex6');
+    else showSolBtn('ex6');
+  }
+
+  function resetEx6() {
+    ['e6_1','e6_2','e6_3'].forEach(id => {
+      const el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    });
+    document.getElementById('fb-ex6').className = 'feedback';
+  }
+
+  // ── Kompilátor ─────────────────────────────────────────────
+  const COMPILER_CODES = {
+    ex1: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 1 — Správný typ pro správnou hodnotu
+        // Doplň správné typy a spusť kód
+
+        string  jméno     = "Martin";
+        int     věk       = 19;
+        double  výška     = 1.82;
+        bool    jeStudent = true;
+        char    pohlaví   = 'M';
+
+        Console.WriteLine($"Jméno:     {jméno}");
+        Console.WriteLine($"Věk:       {věk}");
+        Console.WriteLine($"Výška:     {výška}");
+        Console.WriteLine($"Student:   {jeStudent}");
+        Console.WriteLine($"Pohlaví:   {pohlaví}");
+    }
+}`,
+
+    ex2: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 2 — Deklarace a přiřazení
+        // Zkus změnit počáteční hodnotu a sleduj výsledek
+
+        double teplota = -3.5;
+        Console.WriteLine($"Teplota: {teplota}");
+
+        teplota = 0.0;
+        Console.WriteLine($"Teplota po změně: {teplota}");
+    }
+}`,
+
+    ex3: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 3 — Co vypíše program?
+        // Spusť a porovnej s tím, co jsi odhadl/a
+
+        int a = 10 / 3;
+        Console.WriteLine($"10 / 3  = {a}");       // celočíselné dělení!
+
+        int b = 10 % 3;
+        Console.WriteLine($"10 % 3  = {b}");       // modulo
+
+        double c = 10.0 / 3;
+        Console.WriteLine($"10.0 / 3 = {c}");      // reálné dělení
+
+        int d = (int) 9.99;
+        Console.WriteLine($"(int)9.99 = {d}");     // cast, ne zaokrouhlení!
+    }
+}`,
+
+    ex4: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 4 — char a jeho číselná hodnota
+        // Zkus změnit znak a sleduj, jaké číslo dostaneš
+
+        char c = 'A';
+        Console.WriteLine($"Znak:      {c}");
+        Console.WriteLine($"Kód znaku: {(int) c}");
+
+        Console.WriteLine($"Znak 66:   {(char) 66}");
+        Console.WriteLine($"Znak 67:   {(char) 67}");
+
+        // Bonusový experiment: malá vs. velká písmena
+        Console.WriteLine($"'a' = {(int)'a'},  'A' = {(int)'A'}");
+        Console.WriteLine($"Rozdíl: {(int)'a' - (int)'A'}");
+    }
+}`,
+
+    ex5: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 5 — var a const
+
+        var počet   = 5;
+        var pozdrav = "Ahoj";
+        const double Pi = 3.14159;
+
+        Console.WriteLine($"počet:   {počet}   (typ: Int32)");
+        Console.WriteLine($"pozdrav: {pozdrav} (typ: String)");
+        Console.WriteLine($"Pi:      {Pi}");
+
+        // Odkomentuj řádek níže a sleduj chybovou hlášku:
+        // počet = "pět";    // CS0029: Cannot implicitly convert 'string' to 'int'
+        // Pi = 3.0;         // CS0131: The left-hand side cannot be assigned to (const)
+    }
+}`,
+
+    ex6: `using System;
+
+class Program {
+    static void Main() {
+        // Cvičení 6 — TryParse
+        // Zkus zadat číslo i nečíslo (např. "abc")
+
+        Console.Write("Zadej číslo: ");
+        string vstup = Console.ReadLine();
+
+        bool ok = int.TryParse(vstup, out int číslo);
+
+        if (ok)
+            Console.WriteLine($"Zadal jsi: {číslo}");
+        else
+            Console.WriteLine("To není celé číslo.");
+
+        // Porovnej s nebezpečnou variantou:
+        // int číslo2 = int.Parse(vstup);  // hodí výjimku při špatném vstupu
+    }
+}`
+  };
+
+  let compilerReady = false;
+
+  function openCompiler(exId) {
+    const overlay = document.getElementById('compilerOverlay');
+    const frame   = document.getElementById('compilerFrame');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Pošleme kód do OneCompiler přes postMessage
+    // OneCompiler potřebuje chvíli na načtení — zkusíme hned i po 1s
+    const code = COMPILER_CODES[exId];
+    const sendCode = () => {
+      frame.contentWindow.postMessage({
+        eventType: 'populateCode',
+        language: 'csharp',
+        files: [{ name: 'Program.cs', content: code }]
+      }, '*');
+    };
+
+    sendCode();
+    setTimeout(sendCode, 800);
+    setTimeout(sendCode, 2000);
+  }
+
+  function closeCompiler() {
+    document.getElementById('compilerOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeCompilerOnBg(e) {
+    if (e.target === document.getElementById('compilerOverlay')) closeCompiler();
+  }
+
+  // Klávesa Escape zavře modal
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCompiler();
+  });
+
+  // ── Dark/light toggle ──────────────────────────────────────
+  const root   = document.documentElement;
+  const icon   = document.getElementById('themeIcon');
+  const label  = document.getElementById('themeLabel');
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = localStorage.getItem('theme') || (osDark ? 'dark' : 'light');
+  applyTheme(theme);
+
+  function toggleTheme() {
+    theme = (theme === 'dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', theme);
+    applyTheme(theme);
+  }
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    icon.textContent  = t === 'dark' ? '☀️' : '🌙';
+    label.textContent = t === 'dark' ? 'Světlý' : 'Tmavý';
+  }
+</script>
+</body>
+</html>

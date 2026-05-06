@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Studio — první kroky</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Číslované kroky ──────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; gap: 22px; margin-top: 4px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 0 16px;
+    }
+
+    .step-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--border2);
+      color: var(--text2);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-line {
+      width: 2px;
+      flex: 1;
+      min-height: 12px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .step-body { min-width: 0; padding-bottom: 4px; }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      padding-top: 6px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .step-desc code, .note code, .tip code, .warn code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ── Screenshot placeholder ───────────────────────────── */
+    .screenshot {
+      width: 100%;
+      border: 2px dashed var(--border2);
+      border-radius: var(--radius);
+      background: var(--bg3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 28px 20px;
+      margin: 10px 0;
+      color: var(--text3);
+      font-size: 12px;
+      text-align: center;
+      min-height: 140px;
+    }
+
+    .screenshot-icon  { font-size: 26px; opacity: 0.45; }
+    .screenshot-label { font-weight: 600; font-size: 13px; color: var(--text2); }
+    .screenshot-hint  { font-size: 11px; color: var(--text3); }
+
+    /* ── Tip / warn boxy ──────────────────────────────────── */
+    .tip, .warn {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .tip {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--kw);
+      color: var(--text2);
+    }
+
+    .warn {
+      background: var(--pill-amber-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--str);
+      color: var(--pill-amber-fg);
+    }
+
+    .tip-icon, .warn-icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+
+    /* ── Klávesová zkratka ────────────────────────────────── */
+    kbd {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border2);
+      background: var(--bg);
+      color: var(--text);
+      box-shadow: 0 1px 0 var(--border2);
+      white-space: nowrap;
+    }
+
+    .kbd-sep { color: var(--text3); font-size: 11px; margin: 0 2px; }
+
+    .kbd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .kbd-table th {
+      text-align: left;
+      padding: 6px 12px;
+      background: var(--bg3);
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kbd-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text2);
+      vertical-align: middle;
+    }
+
+    .kbd-table tr:last-child td { border-bottom: none; }
+    .kbd-table td:first-child   { white-space: nowrap; }
+
+    /* ── Panel sekce nadpis ───────────────────────────────── */
+    .panel-section {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-section:first-child { margin-top: 0; }
+
+    /* ── Chybový příklad ──────────────────────────────────── */
+    .error-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .error-row:last-child { border-bottom: none; }
+
+    .err-icon { font-size: 14px; flex-shrink: 0; }
+    .err-code { color: var(--kw); font-weight: 600; min-width: 60px; }
+    .err-msg  { color: var(--text); flex: 1; }
+    .err-line { color: var(--text3); min-width: 50px; text-align: right; }
+
+    .error-list {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .error-list-header {
+      display: flex;
+      gap: 16px;
+      padding: 7px 12px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Accordion ────────────────────────────────────────── */
+    .accordion {
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg3);
+      border: none;
+      color: var(--text2);
+      font-size: 12px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.15s;
+    }
+
+    .accordion-btn:hover { color: var(--text); }
+
+    .accordion-btn .acc-icon {
+      font-size: 16px;
+      font-weight: 400;
+      transition: transform 0.2s;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .accordion-btn.open .acc-icon { transform: rotate(45deg); }
+
+    .accordion-body {
+      display: none;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-body.open { display: block; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-text">
+      <a class="back-link" href="index.html">← Zpět na přehled</a>
+      <h1>Visual Studio — první kroky</h1>
+      <p class="subtitle">Téma 00 · Instalace, první projekt, orientace v prostředí, debugger, zkratky</p>
+    </div>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+      <span class="icon" id="themeIcon">☀️</span>
+      <span id="themeLabel">Světlý</span>
+    </button>
+  </header>
+
+  <div class="card">
+    <div class="tab-bar">
+      <button class="tab active" onclick="show('instalace', this)">1. Instalace</button>
+      <button class="tab" onclick="show('projekt', this)">2. První projekt</button>
+      <button class="tab" onclick="show('prostredi', this)">3. Prostředí VS</button>
+      <button class="tab" onclick="show('debugger', this)">4. Debugger</button>
+      <button class="tab" onclick="show('zkratky', this)">5. Zkratky</button>
+      <button class="tab" onclick="show('chyby', this)">6. Časté chyby</button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 1 — Instalace
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-instalace" class="panel active">
+      <div class="pill-row">
+        <span class="pill pill-teal">Visual Studio Community</span>
+        <span class="pill pill-purple">zdarma</span>
+        <span class="pill pill-amber">~5–10 GB</span>
+      </div>
+
+      <div class="note">
+        Visual Studio Community je plnohodnotné IDE (Integrated Development Environment) od Microsoftu —
+        spojuje editor, překladač, debugger a nápovědu na jednom místě. Pro studenty a školy je zdarma.
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">🌐</span>
+        <span><strong>Doporučujeme anglické VS.</strong> Ve firmách se VS používá v angličtině
+        a v angličtině se také mnohem snáz googlují postupy a chybové hlášky.
+        Jak nastavit anglický jazyk — viz krok 3.</span>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Stažení instalátoru</div>
+            <div class="step-desc">
+              Jdi na <code>visualstudio.microsoft.com/cs/downloads</code> a stáhni
+              <strong>Visual Studio Community</strong> — verzi zdarma.
+              Stáhne se malý instalátor (~1 MB), který pak stáhne zbytek.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: stránka ke stažení — Community (Free)</div>
+              <div class="screenshot-hint">visualstudio.microsoft.com → Download Visual Studio → Community</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Výběr sady funkcí (Workload)</div>
+            <div class="step-desc">
+              Po spuštění instalátoru se zobrazí výběr <strong>Workloads</strong>.
+              Zaškrtni <strong>.NET desktop development</strong>
+              (Vývoj desktopových aplikací pomocí .NET) — to zahrnuje C#, Windows Forms, WPF
+              i konzolové aplikace. Ostatní workloads (ASP.NET, mobilní vývoj) lze přidat kdykoliv později.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: Workloads — zaškrtnuto .NET desktop development</div>
+              <div class="screenshot-hint">záložka Workloads → .NET desktop development ✓</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <span>Vpravo dole instalátor ukazuje kolik místa instalace zabere.
+              Pokud je místa málo, klikni na záložku <strong>Individual components</strong>
+              a odškrtni věci jako emulátory Android nebo starší verze .NET Framework.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Nastavení anglického jazyka</div>
+            <div class="step-desc">
+              Přepni na záložku <strong>Language packs</strong> (Jazykové sady).
+              Zaškrtni <strong>English</strong> a zároveň <strong>odškrtni češtinu</strong>
+              — pokud by byly nainstalovány oba jazyky, VS by startovalo v češtině (podle jazyka Windows).
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: záložka Language packs — zaškrtnuta angličtina</div>
+              <div class="screenshot-hint">Language packs → English ✓, Čeština ☐</div>
+            </div>
+            <div class="warn">
+              <span class="warn-icon">⚠️</span>
+              <span>Pokud jsi zapomněl/a odškrtnout češtinu a VS startuje česky,
+              jdi do <strong>Tools → Options → Environment → International Settings</strong>
+              a nastav jazyk na <strong>English</strong>. Změna se projeví až po restartu VS.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Instalace a první spuštění</div>
+            <div class="step-desc">
+              Klikni <strong>Install</strong> a počkej (15–40 minut podle rychlosti připojení).
+              Po dokončení klikni <strong>Launch</strong>.
+              Při prvním spuštění VS nabídne výběr barevného tématu:
+              <strong>Dark</strong> (tmavé), <strong>Light</strong> nebo <strong>Blue</strong>.
+              Téma lze kdykoliv změnit přes <strong>Tools → Options → Environment → General</strong>.
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <span>Pokud potřebuješ do VS přidat komponenty později (např. ASP.NET workload),
+              spusť <strong>Visual Studio Installer</strong> z nabídky Start,
+              přihlas se jako správce a klikni <strong>Modify</strong> u své instalace VS.</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /steps -->
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 2 — První projekt
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-projekt" class="panel">
+      <div class="pill-row">
+        <span class="pill pill-teal">Console App</span>
+        <span class="pill pill-purple">.NET 8+</span>
+      </div>
+
+      <div class="note">
+        VS pracuje s hierarchií <strong>Solution → Project → soubory</strong>.
+        Solution (řešení) je obálka — může obsahovat více projektů.
+        Project (projekt) je jeden spustitelný program nebo knihovna.
+        Na začátku budeme mít vždy jeden projekt v jednom solution.
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Create a new project</div>
+            <div class="step-desc">
+              Na úvodní obrazovce klikni <strong>Create a new project</strong>,
+              nebo přes menu <strong>File → New → Project…</strong>
+              (<kbd>Ctrl</kbd><span class="kbd-sep">+</span><kbd>Shift</kbd><span class="kbd-sep">+</span><kbd>N</kbd>).
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: úvodní obrazovka — Create a new project</div>
+              <div class="screenshot-hint">Start Window → Create a new project</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Výběr šablony: Console App (C#)</div>
+            <div class="step-desc">
+              V rozbalovacím menu vedle vyhledávání vyber jazyk <strong>C#</strong>.
+              Do vyhledávacího pole napiš <code>console</code>.
+              Vyber šablonu <strong>Console App</strong> s popisem
+              „…can run on .NET on Windows, Linux and macOS" —
+              to je novější multiplatformní verze, <strong>ne</strong> starší „Console App (.NET Framework)".
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: výběr šablony Console App (C#, .NET)</div>
+              <div class="screenshot-hint">filtr: C# → search: console → Console App (ne .NET Framework)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Název a umístění projektu</div>
+            <div class="step-desc">
+              Vyplň <strong>Project name</strong> (např. <code>HelloWorld</code>)
+              a zvol složku v <strong>Location</strong>.
+              <strong>Solution name</strong> nechej stejný jako projekt.
+              Políčko <strong>Place solution and project in the same directory</strong>
+              nechej <em>nezaškrtnuté</em> — VS pak vytvoří přehlednou strukturu
+              složek (složka solution → složka projektu).
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: Configure your new project — vyplněné jméno a cesta</div>
+              <div class="screenshot-hint">Project name: HelloWorld · Location: zvolená složka · Next</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Verze .NET a důležité nastavení</div>
+            <div class="step-desc">
+              Zvol <strong>.NET 8.0 (Long Term Support)</strong> nebo novější.
+              Zaškrtni <strong>Do not use top-level statements</strong> —
+              program se pak zobrazí ve „starším" stylu se třídou <code>Program</code>
+              a metodou <code>Main()</code>, což je pro výuku přehlednější.
+            </div>
+            <div class="code-block"><span class="cmt">// Se zaškrtnutým "Do not use top-level statements":</span>
+<span class="kw">namespace</span> HelloWorld
+{
+    <span class="kw">internal class</span> <span class="type">Program</span>
+    {
+        <span class="kw">static void</span> Main(<span class="type">string</span>[] args)
+        {
+            Console.WriteLine(<span class="str">"Hello, World!"</span>);
+        }
+    }
+}</div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: výběr verze .NET — zaškrtnuto Do not use top-level statements</div>
+              <div class="screenshot-hint">.NET 8.0 (LTS) · ✓ Do not use top-level statements · Create</div>
+            </div>
+            <div class="warn">
+              <span class="warn-icon">⚠️</span>
+              <span>Pozor na záměnu: <strong>.NET 8</strong> (moderní, doporučený) ≠
+              <strong>.NET Framework 4.x</strong> (starý, jen pro legacy projekty).
+              Šablony mají různé ikony a popisky — čti pozorně.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">5</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Spuštění Hello World</div>
+            <div class="step-desc">
+              VS vygeneruje soubor <code>Program.cs</code> s předvyplněným Hello World.
+              Spusť program klávesou <kbd>Ctrl</kbd><span class="kbd-sep">+</span><kbd>F5</kbd>
+              (spuštění bez debuggeru) — otevře se konzolové okno s výpisem.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: konzolové okno s výpisem Hello, World!</div>
+              <div class="screenshot-hint">Ctrl+F5 → konzolové okno → Hello, World!</div>
+            </div>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <span>Spuštění přes <kbd>F5</kbd> (s debuggerem) konzolové okno po skončení programu
+              automaticky zavře — nestihneš přečíst výstup.
+              <kbd>Ctrl</kbd>+<kbd>F5</kbd> (bez debuggeru) okno ponechá otevřené.
+              Alternativně přidej na konec programu <code>Console.ReadKey();</code>.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel-section">Struktura souborů na disku</div>
+      <div class="note">
+        Po vytvoření projektu VS vytvoří tuto strukturu složek:
+      </div>
+      <div class="code-block">HelloWorld/              <span class="cmt">← složka solution (.sln soubor)</span>
+  HelloWorld.sln
+  HelloWorld/            <span class="cmt">← složka projektu (.csproj soubor)</span>
+    HelloWorld.csproj
+    Program.cs           <span class="cmt">← zdrojový kód</span>
+    bin/                 <span class="cmt">← zkompilovaný program (.exe)</span>
+    obj/                 <span class="cmt">← dočasné soubory překladu</span></div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span>Složky <code>bin</code> a <code>obj</code> lze kdykoliv smazat —
+        při příštím překladu se znovu vytvoří. Jsou to dočasné soubory,
+        nepatří do zálohy ani do Gitu. Zdrojový kód je pouze <code>Program.cs</code>
+        (a případné další <code>.cs</code> soubory).</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 3 — Prostředí VS
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-prostredi" class="panel">
+      <div class="note">
+        Visual Studio má desítky panelů a oken — na začátku stačí znát ty nejdůležitější.
+        Ostatní budeme odkrývat postupně, jak je budeme potřebovat.
+      </div>
+
+      <div class="screenshot" style="min-height:200px">
+        <div class="screenshot-icon">🖼️</div>
+        <div class="screenshot-label">Screenshot: celkové rozvržení VS s popsanými oblastmi</div>
+        <div class="screenshot-hint">Editor (střed) · Solution Explorer (vpravo) · Output + Error List (dole)</div>
+      </div>
+
+      <div class="panel-section">Hlavní části okna</div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">①</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Editor kódu — střed okna</div>
+            <div class="step-desc">
+              Hlavní pracovní plocha. Záložky nahoře odpovídají otevřeným souborům —
+              hvězdička v záložce znamená neuložené změny.
+              VS zvýrazňuje syntaxi, podtrhuje chyby červenou vlnovkou a nabízí
+              doplňování kódu (<strong>IntelliSense</strong>) při psaní.
+              Žlutá svislá čára vlevo označuje řádky změněné od posledního překladu,
+              zelená označuje změny od načtení souboru.
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">②</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Solution Explorer — vpravo</div>
+            <div class="step-desc">
+              Stromová struktura projektu. Dvojklikem otevřeš soubor v editoru.
+              Pravým klikem na projekt dostaneš nabídku pro přidání třídy, souboru atd.
+              Pokud panel nevidíš: <strong>View → Solution Explorer</strong>
+              nebo <kbd>Ctrl</kbd><span class="kbd-sep">+</span><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd>L</kbd>.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: Solution Explorer se strukturou projektu</div>
+              <div class="screenshot-hint">Solution Explorer → HelloWorld → Program.cs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">③</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Error List — dole</div>
+            <div class="step-desc">
+              Seznam chyb (červené ✕), varování (žlutý ▲) a zpráv.
+              Dvojklikem na chybu přeskočíš přímo na problematický řádek.
+              Otevřeš přes <strong>View → Error List</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">④</div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Output — dole</div>
+            <div class="step-desc">
+              Výstup překladu — jestli kompilace proběhla úspěšně nebo kde jsou chyby.
+              Otevřeš přes <strong>View → Output</strong>
+              (<kbd>Ctrl</kbd><span class="kbd-sep">+</span><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd>O</kbd>).
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel-section">Užitečné tipy pro práci v editoru</div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span><strong>IntelliSense</strong> — doplňování kódu se zobrazí automaticky při psaní.
+        Výběr potvrdíš <kbd>Tab</kbd> nebo <kbd>Enter</kbd>.
+        Pokud se nezobrazí, vyvoláš ho ručně přes <kbd>Ctrl</kbd>+<kbd>Space</kbd>.
+        Pokud VS navrhuje metodu, kterou neznáš — neboj se ji prozkoumat!</span>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span><strong>Přejmenování</strong> — pokud přejmenováváš třídu nebo soubor,
+        VS nabídne automatické přejmenování ve všech místech kde je použita.
+        Rychlá zkratka: <kbd>F2</kbd> nebo <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>R</kbd>.</span>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span><strong>Go to Definition</strong> (<kbd>F12</kbd>) — při kliknutí na metodu nebo typ
+        přeskočíš na místo její definice. Velmi užitečné při procházení cizího kódu.</span>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span><strong>Česká klávesnice</strong> — znaky jako <code>{</code> <code>}</code>
+        <code>[</code> <code>]</code> jsou na české klávesnici dostupné přes
+        pravý <kbd>Alt</kbd>: <code>{</code> = <kbd>AltGr</kbd>+<kbd>B</kbd>,
+        <code>}</code> = <kbd>AltGr</kbd>+<kbd>N</kbd>,
+        <code>[</code> = <kbd>AltGr</kbd>+<kbd>F</kbd>,
+        <code>]</code> = <kbd>AltGr</kbd>+<kbd>G</kbd>.</span>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-btn" onclick="toggleAcc(this)">
+          ✦ Rozšíření: styl závorek (indent style) — Allman vs. K&amp;R
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="note" style="margin-top:0">
+            Existují dva hlavní způsoby, kde psát otevírací složenou závorku:
+          </div>
+          <div class="code-block"><span class="cmt">// Allman styl — závorka na novém řádku (výchozí v VS)</span>
+<span class="kw">for</span> (...)
+{
+    <span class="cmt">// tělo bloku</span>
+}
+
+<span class="cmt">// K&R styl — závorka za příkazem (populárnější v praxi, Java, JS)</span>
+<span class="kw">for</span> (...) {
+    <span class="cmt">// tělo bloku</span>
+}</div>
+          <div class="note">
+            VS nastavuje Allman styl jako výchozí. V týmu je důležité aby všichni
+            používali stejný styl — jinak Git vyhodnotí každou změnu formátování
+            jako změnu kódu. Styl lze nastavit v
+            <strong>Tools → Options → Text Editor → C# → Code Style → Formatting → New Lines</strong>.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 4 — Debugger
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-debugger" class="panel">
+      <div class="pill-row">
+        <span class="pill pill-purple">nejdůležitější nástroj programátora</span>
+      </div>
+
+      <div class="note">
+        Debugger umožňuje zastavit program uprostřed běhu a sledovat, co se děje uvnitř.
+        Začátečníci ho často podceňují — a pak tráví hodiny hledáním chyby, kterou by
+        debugger odhalil za minutu.
+      </div>
+
+      <div class="panel-section">Krok za krokem</div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Nastav breakpoint</div>
+            <div class="step-desc">
+              Klikni do šedého pruhu vlevo od čísla řádku — objeví se červená tečka.
+              Když program dojde na tento řádek, zastaví se.
+              Rychlejší způsob: postav kurzor na řádek a stiskni <kbd>F9</kbd>.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: červená tečka (breakpoint) vlevo od řádku</div>
+              <div class="screenshot-hint">klik do šedého pruhu vlevo → červená tečka = breakpoint</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Spusť s debuggerem — F5</div>
+            <div class="step-desc">
+              Stiskni <kbd>F5</kbd> (ne <kbd>Ctrl</kbd>+<kbd>F5</kbd>!).
+              Program poběží normálně, dokud nenarazí na breakpoint —
+              pak se zastaví a žlutá šipka ukáže řádek, který se provede <em>jako další</em>.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: program zastavený na breakpointu — žlutá šipka</div>
+              <div class="screenshot-hint">F5 → program zastavený → žlutá šipka = kde se program nachází</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Sleduj proměnné</div>
+            <div class="step-desc">
+              Najeď myší na libovolnou proměnnou v kódu — zobrazí se její aktuální hodnota
+              ve žlutém rámečku (ToolTip).
+              Panel <strong>Locals</strong> (dole) ukazuje všechny lokální proměnné najednou.
+              Pokud panel Locals nevidíš, otevři ho přes
+              <strong>Debug → Windows → Locals</strong>
+              nebo <kbd>Ctrl</kbd><span class="kbd-sep">+</span><kbd>Alt</kbd><span class="kbd-sep">+</span><kbd>V</kbd>, <kbd>L</kbd>.
+            </div>
+            <div class="screenshot">
+              <div class="screenshot-icon">🖼️</div>
+              <div class="screenshot-label">Screenshot: panel Locals s hodnotami proměnných</div>
+              <div class="screenshot-hint">panel Locals → Name / Value / Type pro každou proměnnou</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">4</div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Krokuj program</div>
+            <div class="step-desc">
+              Po zastavení na breakpointu máš tyto příkazy:
+            </div>
+            <table class="kbd-table">
+              <thead><tr><th>Klávesa</th><th>Akce</th><th>Kdy použít</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>F10</kbd></td><td>Step Over — proveď jeden řádek</td><td>normální krokování</td></tr>
+                <tr><td><kbd>F11</kbd></td><td>Step Into — vstup do volané metody</td><td>chceš vidět dovnitř metody</td></tr>
+                <tr><td><kbd>F5</kbd></td><td>Continue — do dalšího breakpointu</td><td>přeskočit na další zastavení</td></tr>
+                <tr><td><kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Stop Debugging</td><td>ukončit ladění</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="panel-section">Panel Watch — sledování konkrétních proměnných</div>
+      <div class="note">
+        Pokud máš mnoho proměnných a chceš sledovat jen konkrétní,
+        přidej je do panelu <strong>Watch</strong>:
+        při debuggingu klikni pravým tlačítkem na proměnnou v kódu → <strong>Add Watch</strong>.
+        Panel otevřeš přes <strong>Debug → Windows → Watch → Watch 1</strong>.
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 5 — Zkratky
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-zkratky" class="panel">
+      <div class="note">
+        Klávesové zkratky výrazně urychlují práci. Na začátku stačí zvládnout
+        prvních deset — zbytek přijde přirozeně časem.
+      </div>
+
+      <div class="panel-section">Spuštění a debugger</div>
+      <table class="kbd-table">
+        <thead><tr><th>Zkratka</th><th>Akce</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>F5</kbd></td><td>Spustit s debuggerem (Start Debugging)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>F5</kbd></td><td>Spustit bez debuggeru — konzolové okno zůstane otevřené</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>F5</kbd></td><td>Zastavit ladění (Stop Debugging)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td>Build — přeložit projekt bez spuštění</td></tr>
+          <tr><td><kbd>F9</kbd></td><td>Přidat / odebrat breakpoint na aktuálním řádku</td></tr>
+          <tr><td><kbd>F10</kbd></td><td>Step Over — jeden krok</td></tr>
+          <tr><td><kbd>F11</kbd></td><td>Step Into — vstup do metody</td></tr>
+        </tbody>
+      </table>
+
+      <div class="panel-section">Editor — nejdůležitější</div>
+      <table class="kbd-table">
+        <thead><tr><th>Zkratka</th><th>Akce</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Zpět (Undo)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Znovu (Redo)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Uložit aktuální soubor</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Uložit vše</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Hledat v souboru</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Najít a nahradit</td></tr>
+          <tr><td><kbd>F12</kbd></td><td>Go to Definition — přejdi na definici</td></tr>
+          <tr><td><kbd>F2</kbd></td><td>Přejmenovat (Rename) — přejmenuje všechny výskyty</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>.</kbd></td><td>Quick Actions — rychlé opravy a návrhy</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>Zobrazit IntelliSense nabídku</td></tr>
+        </tbody>
+      </table>
+
+      <div class="panel-section">Formátování a komentáře</div>
+      <table class="kbd-table">
+        <thead><tr><th>Zkratka</th><th>Akce</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Formátovat celý dokument</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd></td><td>Zakomentovat vybrané řádky</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>U</kbd></td><td>Odkomentovat vybrané řádky</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>Přesunout řádek nahoru / dolů</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplikovat řádek</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Přejít na číslo řádku</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         Panel 6 — Časté chyby
+    ══════════════════════════════════════════════════════ -->
+    <div id="panel-chyby" class="panel">
+      <div class="note">
+        Překladač odchytí <strong>syntaktické chyby</strong> ještě před spuštěním programu —
+        to jsou chyby jako chybějící středník, překlep v názvu metody, nebo špatná závorka.
+        Naproti tomu <strong>logické chyby</strong> překladač neodhalí — program se spustí,
+        ale dává špatné výsledky. Na ty je potřeba debugger.
+      </div>
+
+      <div class="panel-section">Jak číst chybové hlášky</div>
+
+      <div class="step-desc" style="font-size:13px; color:var(--text2); margin-bottom:10px">
+        Uvažme program s úmyslnými chybami — chybějící středník, překlep
+        <code>writeline</code> místo <code>WriteLine</code>, a chybějící závorka:
+      </div>
+
+      <div class="code-block"><span class="kw">static void</span> Main(<span class="type">string</span>[] args)
+{
+    Console.writeline(<span class="str">"Hello, World!"</span>)  <span class="cmt">// ← chybí středník, překlep</span>
+                                              <span class="cmt">//   v názvu metody</span>
+</div>
+
+      <div class="step-desc" style="font-size:13px; color:var(--text2); margin: 10px 0 6px">
+        Po pokusu o překlad (<kbd>F5</kbd> nebo <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>)
+        se v panelu <strong>Error List</strong> zobrazí:
+      </div>
+
+      <div class="error-list">
+        <div class="error-list-header">
+          <span>🔴 3 Errors</span>
+          <span>⚠️ 0 Warnings</span>
+        </div>
+        <div class="error-row">
+          <span class="err-icon">🔴</span>
+          <span class="err-code">CS0117</span>
+          <span class="err-msg">'Console' does not contain a definition for 'writeline'</span>
+          <span class="err-line">řádek 3</span>
+        </div>
+        <div class="error-row">
+          <span class="err-icon">🔴</span>
+          <span class="err-code">CS1002</span>
+          <span class="err-msg">; expected</span>
+          <span class="err-line">řádek 3</span>
+        </div>
+        <div class="error-row">
+          <span class="err-icon">🔴</span>
+          <span class="err-code">CS1513</span>
+          <span class="err-msg">} expected</span>
+          <span class="err-line">řádek 4</span>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <span><strong>Dvojklik na chybu</strong> v Error List přeskočí přímo na problematický řádek
+        v editoru. Oprav chyby <em>od první</em> — C# někdy hlásí více chyb najednou,
+        přičemž druhá a třetí jsou důsledkem té první. Po opravě první chyby ostatní zmizí.</span>
+      </div>
+
+      <div class="panel-section">Nejčastější chyby začátečníků</div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">!</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Chybějící středník</div>
+            <div class="step-desc">Každý příkaz musí končit středníkem. Výjimky: závorky <code>{</code> <code>}</code>, deklarace třídy, deklarace metody.</div>
+            <div class="code-block"><span class="cmt">// ❌ chyba CS1002: ; expected</span>
+Console.WriteLine(<span class="str">"Ahoj"</span>)
+
+<span class="cmt">// ✓ správně</span>
+Console.WriteLine(<span class="str">"Ahoj"</span>);</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">!</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Velká/malá písmena (C# rozlišuje velikost)</div>
+            <div class="step-desc">C# je case-sensitive — <code>Console</code> ≠ <code>console</code>, <code>WriteLine</code> ≠ <code>writeline</code>.</div>
+            <div class="code-block"><span class="cmt">// ❌ CS0117: 'console' does not exist</span>
+console.writeline(<span class="str">"Ahoj"</span>);
+
+<span class="cmt">// ✓ správně</span>
+Console.WriteLine(<span class="str">"Ahoj"</span>);</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">!</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Nepárová závorka nebo uvozovka</div>
+            <div class="step-desc">Každá otevírací závorka musí mít svou zavírací. Totéž platí pro uvozovky u stringů.</div>
+            <div class="code-block"><span class="cmt">// ❌ chybí zavírací závorka</span>
+Console.WriteLine(<span class="str">"Ahoj"</span>;
+
+<span class="cmt">// ❌ chybí zavírací uvozovka</span>
+Console.WriteLine(<span class="str">"Ahoj)</span>;
+
+<span class="cmt">// ✓ správně</span>
+Console.WriteLine(<span class="str">"Ahoj"</span>);</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num-wrap">
+            <div class="step-num">!</div>
+          </div>
+          <div class="step-body">
+            <div class="step-title">Středník za if / for / while</div>
+            <div class="step-desc">
+              Záludná chyba — program se přeloží bez chyby, ale chová se špatně.
+              Středník za <code>if</code> znamená prázdný příkaz — tělo podmínky se provede vždy.
+            </div>
+            <div class="code-block"><span class="cmt">// ❌ středník za if — chyba logická, ne syntaktická!</span>
+<span class="kw">if</span> (x > 0);           <span class="cmt">// ← tento středník je "tělo" if</span>
+    Console.WriteLine(<span class="str">"kladné"</span>);  <span class="cmt">// vypíše se vždy!</span>
+
+<span class="cmt">// ✓ správně</span>
+<span class="kw">if</span> (x > 0)
+    Console.WriteLine(<span class="str">"kladné"</span>);</div>
+            <div class="tip">
+              <span class="tip-icon">💡</span>
+              <span>VS zobrazí zelenou vlnovku a varování
+              <strong>CS0642: Possible mistaken empty statement</strong> —
+              všímej si varování, i když program jde přeložit!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- .card -->
+
+  <div style="text-align:right; margin-top: 8px;">
+    <a class="topic-link" href="promenne.html" style="font-size:14px; padding: 8px 16px;">
+      Téma 01: Proměnné a datové typy →
+    </a>
+  </div>
+
+  <footer>C# — základy programování · funguje offline</footer>
+
+</div><!-- .wrapper -->
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleAcc(btn) {
+    btn.classList.toggle('open');
+    btn.nextElementSibling.classList.toggle('open');
+  }
+
+  // ── Dark/light toggle ──────────────────────────────────────
+  const root   = document.documentElement;
+  const icon   = document.getElementById('themeIcon');
+  const label  = document.getElementById('themeLabel');
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = localStorage.getItem('theme') || (osDark ? 'dark' : 'light');
+  applyTheme(theme);
+
+  function toggleTheme() {
+    theme = (theme === 'dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', theme);
+    applyTheme(theme);
+  }
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    icon.textContent  = t === 'dark' ? '☀️' : '🌙';
+    label.textContent = t === 'dark' ? 'Světlý' : 'Tmavý';
+  }
+</script>
+</body>
+</html>

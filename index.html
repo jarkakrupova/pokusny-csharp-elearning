@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C# — základy programování</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-text">
+      <h1>C# — základy programování</h1>
+      <p class="subtitle">Interaktivní výukové materiály · funguje offline</p>
+    </div>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+      <span class="icon" id="themeIcon">☀️</span>
+      <span id="themeLabel">Světlý</span>
+    </button>
+  </header>
+
+  <!-- ── Blok 0: Před začátkem ────────────────────────────── -->
+  <p class="section-heading">Než začneme</p>
+  <div class="topic-grid">
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 00</span>
+        <span class="topic-status">✅</span>
+      </div>
+      <span class="topic-name">Visual Studio — první kroky</span>
+      <span class="topic-desc">Instalace, první projekt, orientace v prostředí, debugger, zkratky</span>
+      <div class="topic-links">
+        <a class="topic-link" href="vizualni-studio.html">📖 Průvodce</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Blok 1: Základy ───────────────────────────────── -->
+  <p class="section-heading">Základy jazyka</p>
+  <div class="topic-grid">
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 01</span>
+        <span class="topic-status">✅</span>
+      </div>
+      <span class="topic-name">Proměnné a datové typy</span>
+      <span class="topic-desc">int, string, bool, double — jak pojmenovat a uložit hodnotu</span>
+      <div class="topic-links">
+        <a class="topic-link" href="promenne.html">📖 Teorie</a>
+        <a class="topic-link" href="promenne-cviceni.html">✏️ Cvičení</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 02</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Podmínky</span>
+      <span class="topic-desc">if, else, switch — jak program rozhoduje</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 03</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Cykly</span>
+      <span class="topic-desc">for, while, foreach — opakování bez kopírování kódu</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 04</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Metody</span>
+      <span class="topic-desc">parametry, návratová hodnota, void — jak pojmenovat kus kódu</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 05</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Pole a kolekce</span>
+      <span class="topic-desc">array, List&lt;T&gt; — jak pracovat s více hodnotami najednou</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Blok 2: OOP ────────────────────────────────────── -->
+  <p class="section-heading">Objektově orientované programování</p>
+  <div class="topic-grid">
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 06</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Třídy a objekty</span>
+      <span class="topic-desc">class, new, instance — základ OOP myšlení</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 07</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Dědičnost a polymorfismus</span>
+      <span class="topic-desc">: BaseClass, override, virtual — jak třídy sdílejí kód</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 08</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Rozhraní</span>
+      <span class="topic-desc">interface, implementace — kontrakt bez implementace</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Blok 3: Pokročilé ──────────────────────────────── -->
+  <p class="section-heading">Pokročilá témata</p>
+  <div class="topic-grid">
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 09</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Delegáty</span>
+      <span class="topic-desc">Func, Action, lambda — proměnná, která drží metodu</span>
+      <div class="topic-links">
+        <a class="topic-link" href="delegaty-csharp.html">📖 Teorie</a>
+        <a class="topic-link" href="delegaty-cviceni.html">✏️ Cvičení</a>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 10</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">LINQ</span>
+      <span class="topic-desc">Where, Select, OrderBy — dotazy nad kolekcemi</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-card-header">
+        <span class="topic-num">Téma 11</span>
+        <span class="topic-status">🔒</span>
+      </div>
+      <span class="topic-name">Výjimky</span>
+      <span class="topic-desc">try, catch, finally — jak zvládat chyby za běhu</span>
+      <div class="topic-links">
+        <span class="topic-link" style="opacity:.4;pointer-events:none">📖 Teorie</span>
+        <span class="topic-link" style="opacity:.4;pointer-events:none">✏️ Cvičení</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>C# — základy programování · funguje offline · <span id="year"></span></footer>
+
+</div><!-- .wrapper -->
+
+<script>
+  // ── Rok ve footeru ─────────────────────────────────────────
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ── Dark/light toggle ──────────────────────────────────────
+  const root    = document.documentElement;
+  const btn     = document.getElementById('themeToggle');
+  const icon    = document.getElementById('themeIcon');
+  const label   = document.getElementById('themeLabel');
+
+  // Zjistíme, jestli OS preferuje tmavý režim
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  // Načteme uloženou volbu (pokud existuje)
+  let theme = localStorage.getItem('theme') || (osDark ? 'dark' : 'light');
+  applyTheme(theme);
+
+  function toggleTheme() {
+    theme = (theme === 'dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', theme);
+    applyTheme(theme);
+  }
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    if (t === 'dark') {
+      icon.textContent  = '☀️';
+      label.textContent = 'Světlý';
+    } else {
+      icon.textContent  = '🌙';
+      label.textContent = 'Tmavý';
+    }
+  }
+</script>
+</body>
+</html>
